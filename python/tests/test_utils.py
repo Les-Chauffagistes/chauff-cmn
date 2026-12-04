@@ -2,7 +2,7 @@ import math
 
 import pytest
 
-from chauff_cmn.utils.unit_converter import from_number_to_string, from_string_to_number
+from chauff_cmn.utils import from_number_to_string, from_string_to_number, obfuscate_address
 
 
 @pytest.mark.parametrize(
@@ -72,3 +72,7 @@ def test_from_number_to_string_non_finite(value):
 @pytest.mark.parametrize("value", [0, 7, 1500, 2.5e6, 1e12, 4e15, 3e18, -1500])
 def test_round_trip(value):
     assert from_string_to_number(from_number_to_string(value)) == pytest.approx(value)
+
+
+def test_obfuscate_address():
+    assert obfuscate_address("bc1qxy2kgdygjrsqtzq2n0yrf2493p83kkfjhx0wlh") == "bc1qx…lh"
