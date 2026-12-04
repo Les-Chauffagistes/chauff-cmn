@@ -30,3 +30,8 @@ def from_number_to_string(value: float, precision: int = 3) -> str:
         if abs(value) >= factor:
             return f"{value / factor:.{precision}g} {suffix}"
     return f"{value:.{precision}g}"
+
+
+def obfuscate_address(address: str) -> str:
+    """Obfuscate an address by keeping the first 5 and last 2 characters, replacing the rest with ellipsis."""
+    return f"{address[:5]}…{address[-2:]}"
