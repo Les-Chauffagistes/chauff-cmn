@@ -23,10 +23,13 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
+      # oasdiff only reads files/URLs: extract main's schema into a file first.
+      - name: Extract base schema from main
+        run: git show origin/main:openapi/schema.yaml > base-schema.yaml
       - name: Report breaking changes vs main (advisory, does not block)
         uses: oasdiff/oasdiff-action/breaking@main
         with:
-          base: "openapi/schema.yaml@origin/main"
+          base: "base-schema.yaml"
           revision: "openapi/schema.yaml"
 
   codegen-diff:
