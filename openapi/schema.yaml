@@ -767,7 +767,7 @@ components:
         bestdiff:
           type: number
           example: 2026986.923
-        previsious_bestdiff:
+        previous_bestdiff:
           type: number
           example: 2026986.923
           nullable: true
@@ -779,4 +779,4 @@ components:
         - address
         - workername
         - bestdiff
-        - previsious_bestdiff
+        - previous_bestdiff

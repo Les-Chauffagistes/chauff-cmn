@@ -343,7 +343,7 @@ class BestShareEvent(BaseModel):
         ],
     )
     bestdiff: float = Field(..., examples=[2026986.923])
-    previsious_bestdiff: float | None = Field(..., examples=[2026986.923])
+    previous_bestdiff: float | None = Field(..., examples=[2026986.923])
     pool_instance: str | None = Field(None, examples=['ckpool-A'])
 
 

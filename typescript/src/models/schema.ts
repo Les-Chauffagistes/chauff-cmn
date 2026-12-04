@@ -327,7 +327,7 @@ export interface components {
             /** @example 2026986.923 */
             bestdiff: number;
             /** @example 2026986.923 */
-            previsious_bestdiff: number | null;
+            previous_bestdiff: number | null;
             /** @example ckpool-A */
             pool_instance?: string;
         };
