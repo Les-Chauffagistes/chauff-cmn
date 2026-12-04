@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from datetime import date as date_aliased
 from enum import Enum
 from typing import Any
 
@@ -291,14 +292,14 @@ class PoolDistributionAtElement(BaseModel):
 class PoolWebsocketShareElement(BaseModel):
     type: str
     share_id: str = Field(
-        ..., examples=['debian:000ed6bd/6ab2eef0000145f3.sharelog:1923,']
+        ..., examples=['ckpool-A:000ed6bd/6ab2eef0000145f3.sharelog:1923,']
     )
     epoch: int = Field(..., examples=[1])
     seq: int = Field(..., examples=[20773258])
     instance: str = Field(
         ...,
         description='The instance name of the pool server where the share was submitted',
-        examples=['debian'],
+        examples=['ckpool-A'],
     )
     created_at: AwareDatetime = Field(
         ..., examples=['2026-10-21T12:20:51.262066+00:00']
@@ -328,6 +329,22 @@ class PoolWebsocketShareElement(BaseModel):
 class PoolWebsocketWatermarkElement(BaseModel):
     type: str = Field(..., examples=['watermark'])
     watermark: AwareDatetime = Field(..., examples=['2026-10-21T12:20:51.262066+00:00'])
+
+
+class BestShareEvent(BaseModel):
+    month: date_aliased = Field(..., examples=['2026-10-01'])
+    address: str = Field(
+        ..., examples=['bc1qqp9zq4an6nyzhcspz2xfmkcf8rj0p6w94a5gyeu2a7rghxjhnqqsvymz5m']
+    )
+    workername: str = Field(
+        ...,
+        examples=[
+            'bc1qqp9zq4an6nyzhcspz2xfmkcf8rj0p6w94a5gyeu2a7rghxjhnqqsvymz5m.Heatman'
+        ],
+    )
+    bestdiff: float = Field(..., examples=[2026986.923])
+    previsious_bestdiff: float = Field(..., examples=[2026986.923])
+    pool_instance: str | None = Field(None, examples=['ckpool-A'])
 
 
 class Pool(BaseModel):

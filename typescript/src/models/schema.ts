@@ -260,7 +260,7 @@ export interface components {
         PoolWebsocketShareElement: {
             /** @default share */
             type: string;
-            /** @example debian:000ed6bd/6ab2eef0000145f3.sharelog:1923, */
+            /** @example ckpool-A:000ed6bd/6ab2eef0000145f3.sharelog:1923, */
             share_id: string;
             /** @example 1 */
             epoch: number;
@@ -268,7 +268,7 @@ export interface components {
             seq: number;
             /**
              * @description The instance name of the pool server where the share was submitted
-             * @example debian
+             * @example ckpool-A
              */
             instance: string;
             /**
@@ -313,6 +313,23 @@ export interface components {
              * @example 2026-10-21T12:20:51.262066+00:00
              */
             watermark: string;
+        };
+        BestShareEvent: {
+            /**
+             * Format: date
+             * @example 2026-10-01
+             */
+            month: string;
+            /** @example bc1qqp9zq4an6nyzhcspz2xfmkcf8rj0p6w94a5gyeu2a7rghxjhnqqsvymz5m */
+            address: string;
+            /** @example bc1qqp9zq4an6nyzhcspz2xfmkcf8rj0p6w94a5gyeu2a7rghxjhnqqsvymz5m.Heatman */
+            workername: string;
+            /** @example 2026986.923 */
+            bestdiff: number;
+            /** @example 2026986.923 */
+            previsious_bestdiff: number | null;
+            /** @example ckpool-A */
+            pool_instance?: string;
         };
     };
     responses: never;
