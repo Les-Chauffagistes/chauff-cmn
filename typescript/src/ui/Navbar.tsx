@@ -41,11 +41,13 @@ export function Navbar({ logoSrc, logoAlt, homeHref = "/", links }: Readonly<Nav
       gap: 8,
       padding: "10px 20px",
       borderRadius: 999,
-      background: "rgba(14, 14, 17, 0.6)",
+      // Couleurs du contrat de theming (--bg-alt, --border-color, --text-main) :
+      // la pilule suit le thème clair ou sombre de l'app hôte.
+      background: "color-mix(in srgb, var(--bg-alt) 75%, transparent)",
       backdropFilter: "blur(16px)",
       WebkitBackdropFilter: "blur(16px)",
-      border: "1px solid rgba(255, 255, 255, 0.08)",
-      boxShadow: "0 4px 24px rgba(0, 0, 0, 0.3)",
+      border: "1px solid var(--border-color)",
+      boxShadow: "0 4px 24px rgba(0, 0, 0, 0.15)",
     }}>
       <Link href={homeHref} style={{
         display: "flex",
@@ -78,14 +80,14 @@ export function Navbar({ logoSrc, logoAlt, homeHref = "/", links }: Readonly<Nav
               fontSize: "0.85rem",
               fontWeight: isActive ? 600 : 500,
               color: isActive ? "var(--text-main)" : "var(--text-muted)",
-              background: isActive ? "rgba(255, 255, 255, 0.08)" : "transparent",
+              background: isActive ? "color-mix(in srgb, var(--text-main) 8%, transparent)" : "transparent",
               textDecoration: "none",
               transition: "color 0.2s, background 0.2s",
             }}
             onMouseEnter={e => {
               if (!isActive) {
                 e.currentTarget.style.color = "var(--text-main)";
-                e.currentTarget.style.background = "rgba(255, 255, 255, 0.06)";
+                e.currentTarget.style.background = "color-mix(in srgb, var(--text-main) 6%, transparent)";
               }
             }}
             onMouseLeave={e => {
