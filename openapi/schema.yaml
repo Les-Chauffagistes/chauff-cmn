@@ -722,11 +722,6 @@ components:
         parse_error:
           type: boolean
           example: false
-        closed_below:
-          type: integer
-          nullable: true
-          example: 972480
-          description: All shares submitted for a block height lower than this value are already submitted ore are stale
       required:
         - type
         - share_id
