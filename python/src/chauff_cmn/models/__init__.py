@@ -324,6 +324,11 @@ class PoolWebsocketShareElement(BaseModel):
         ..., description='If the share is valid and accepted', examples=[True]
     )
     parse_error: bool = Field(..., examples=[False])
+    closed_below: int | None = Field(
+        None,
+        description='All shares submitted for a block height lower than this value are already submitted ore are stale',
+        examples=[972480],
+    )
 
 
 class PoolWebsocketWatermarkElement(BaseModel):

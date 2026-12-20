@@ -301,6 +301,11 @@ export interface components {
             result: boolean;
             /** @example false */
             parse_error: boolean;
+            /**
+             * @description All shares submitted for a block height lower than this value are already submitted ore are stale
+             * @example 972480
+             */
+            closed_below?: number | null;
         };
         PoolWebsocketWatermarkElement: {
             /**
