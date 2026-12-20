@@ -329,6 +329,11 @@ class PoolWebsocketShareElement(BaseModel):
 class PoolWebsocketWatermarkElement(BaseModel):
     type: str = Field(..., examples=['watermark'])
     watermark: AwareDatetime = Field(..., examples=['2026-10-21T12:20:51.262066+00:00'])
+    closed_below: int | None = Field(
+        None,
+        description='All shares submitted for a block height lower than this value are already submitted ore are stale',
+        examples=[972480],
+    )
 
 
 class BestShareEvent(BaseModel):

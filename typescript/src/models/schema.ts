@@ -313,6 +313,11 @@ export interface components {
              * @example 2026-10-21T12:20:51.262066+00:00
              */
             watermark: string;
+            /**
+             * @description All shares submitted for a block height lower than this value are already submitted ore are stale
+             * @example 972480
+             */
+            closed_below?: number | null;
         };
         BestShareEvent: {
             /**
