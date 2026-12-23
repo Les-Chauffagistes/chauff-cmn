@@ -9,7 +9,16 @@ deux a changé.
 
 ## [Unreleased]
 
+### Changed
+- TypeScript (`ui`) : `Navbar` adaptée au mobile et plus accessible (cibles tactiles d'au moins
+  44 px, menu « Plus de liens », fermeture par Échap, `aria-current`). Les styles inline passent
+  dans `navbar.css` : **chaque site doit ajouter**
+  `import "@chauffagistes/cmn/ui/navbar.css";`, sinon la barre s'affiche sans style. Les surcharges CSS qui ciblaient `nav > a` ne
+  s'appliquent plus aux liens. Fond et bordure surchargeables avec `--cmn-nav-bg` et
+  `--cmn-nav-border`.
+
 ### Added
+- TypeScript (`ui`) : `NavbarLink.collapse` (`"mobile"` sous 440 px, `"narrow"` sous 380 px).
 - Python : `configure(..., intercept_stdlib=True)` redirige le `logging` de la stdlib (code en
   `logging.getLogger(__name__)`, uvicorn, asyncpg, httpx...) vers loguru, donc vers le même JSON.
   Désactivé par défaut. Les handlers propres d'uvicorn sont retirés.

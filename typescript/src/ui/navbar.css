@@ -1,0 +1,239 @@
+.cmn-nav {
+  position: fixed;
+  top: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 100;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px;
+  border-radius: 999px;
+  border: 1px solid var(--cmn-nav-border, var(--border-color));
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.15);
+}
+
+.cmn-nav *,
+.cmn-nav *::before {
+  box-sizing: border-box;
+}
+
+/*
+ * Le fond flouté est porté par un pseudo-élément : un backdrop-filter posé sur
+ * .cmn-nav empêcherait le menu, son enfant, de flouter la page.
+ * Le préfixe -webkit- doit rester AVANT la propriété standard : dans l'autre
+ * ordre, certains compilateurs CSS suppriment la propriété standard.
+ */
+.cmn-nav::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: var(--cmn-nav-bg, color-mix(in srgb, var(--bg-alt) 75%, transparent));
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+}
+
+.cmn-nav__home {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  margin-right: 8px;
+}
+
+.cmn-nav__home img {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+}
+
+.cmn-nav__links,
+.cmn-nav__more {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cmn-nav__toggle,
+.cmn-nav__narrow-only,
+.cmn-nav__more.cmn-nav__more--narrow {
+  display: none;
+}
+
+.cmn-nav__link {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  white-space: nowrap;
+  text-decoration: none;
+  color: var(--text-muted);
+  transition: color 0.2s, background 0.2s;
+}
+
+.cmn-nav__link:hover {
+  color: var(--text-main);
+  background: color-mix(in srgb, var(--text-main) 6%, transparent);
+}
+
+.cmn-nav__link--active,
+.cmn-nav__link--active:hover {
+  font-weight: 600;
+  color: var(--text-main);
+  background: color-mix(in srgb, var(--text-main) 8%, transparent);
+}
+
+.cmn-nav__home:focus-visible,
+.cmn-nav__toggle:focus-visible,
+.cmn-nav__link:focus-visible {
+  outline: 2px solid var(--accent, currentColor);
+  outline-offset: 2px;
+}
+
+/* Écrans tactiles (tablettes comprises) : cibles d'au moins 44 px. */
+@media (pointer: coarse) {
+  .cmn-nav {
+    padding-block: 4px;
+  }
+
+  .cmn-nav__home {
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  .cmn-nav__link {
+    min-height: 44px;
+  }
+}
+
+/* Petits écrans : la barre suit son contenu, sans dépasser la largeur de l'écran. */
+@media (max-width: 560px) {
+  .cmn-nav {
+    top: 10px;
+    gap: 4px;
+    width: max-content;
+    max-width: calc(100vw - 16px);
+    padding: 4px 6px;
+  }
+
+  .cmn-nav__home {
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
+    margin-right: 0;
+  }
+
+  .cmn-nav__home img {
+    width: 36px;
+    height: 36px;
+  }
+
+  .cmn-nav__links {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 4px;
+  }
+
+  .cmn-nav__more {
+    gap: 0;
+  }
+
+  .cmn-nav__link {
+    min-height: 48px;
+    padding: 0 8px;
+    font-size: 1rem;
+  }
+}
+
+/* En dessous de 440 px : les liens « mobile » passent dans le menu. */
+@media (max-width: 439.98px) {
+  .cmn-nav__toggle:not(.cmn-nav__toggle--narrow) {
+    display: flex;
+  }
+
+  .cmn-nav__toggle {
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    color: var(--text-main);
+    cursor: pointer;
+  }
+
+  .cmn-nav__toggle--active {
+    background: color-mix(in srgb, var(--text-main) 8%, transparent);
+  }
+
+  .cmn-nav__more:not(.cmn-nav__more--narrow) {
+    display: none;
+  }
+
+  .cmn-nav__more {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    min-width: 200px;
+    max-height: calc(100dvh - 90px);
+    overflow-y: auto;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 4px;
+    padding: 8px;
+    /* Concentrique avec les liens : leur rayon (48 / 2) + la marge intérieure. */
+    border-radius: 32px;
+    border: 1px solid var(--cmn-nav-border, var(--border-color));
+    background: var(--cmn-nav-bg, color-mix(in srgb, var(--bg-alt) 75%, transparent));
+    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(16px);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.3);
+  }
+
+  .cmn-nav__more.cmn-nav__more--open:not(.cmn-nav__more--narrow) {
+    display: flex;
+  }
+
+  .cmn-nav__more .cmn-nav__link {
+    padding: 0 16px;
+  }
+}
+
+/* Sous 380 px : les liens « narrow » rejoignent aussi le menu. */
+@media (max-width: 379.98px) {
+  .cmn-nav__wide-only {
+    display: none;
+  }
+
+  .cmn-nav__narrow-only {
+    display: list-item;
+  }
+
+  .cmn-nav__toggle.cmn-nav__toggle--narrow {
+    display: flex;
+  }
+
+  .cmn-nav__more.cmn-nav__more--narrow {
+    display: none;
+  }
+
+  .cmn-nav__more.cmn-nav__more--narrow.cmn-nav__more--open {
+    display: flex;
+  }
+
+  .cmn-nav__toggle--active-narrow {
+    background: color-mix(in srgb, var(--text-main) 8%, transparent);
+  }
+}

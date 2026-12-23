@@ -17,13 +17,14 @@
       "types": "./dist/ui/index.d.ts",
       "default": "./dist/ui/index.js"
     },
-    "./ui/footer.css": "./dist/ui/footer.css"
+    "./ui/footer.css": "./dist/ui/footer.css",
+    "./ui/navbar.css": "./dist/ui/navbar.css"
   },
   "files": [
     "dist"
   ],
   "scripts": {
-    "build": "tsc -p tsconfig.json && cp src/ui/footer.css dist/ui/footer.css",
+    "build": "tsc -p tsconfig.json && cp src/ui/footer.css src/ui/navbar.css dist/ui/",
     "typecheck": "tsc --noEmit",
     "test": "vitest run"
   },
