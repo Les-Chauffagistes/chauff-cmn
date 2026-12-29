@@ -6,7 +6,7 @@ from datetime import date as date_aliased
 from enum import Enum
 from typing import Any
 
-from pydantic import AwareDatetime, BaseModel, ConfigDict, Field
+from pydantic import AwareDatetime, BaseModel, ConfigDict, Field, constr
 
 
 class ApiError(BaseModel):
@@ -331,7 +331,7 @@ class PoolWebsocketWatermarkElement(BaseModel):
     watermark: AwareDatetime = Field(..., examples=['2026-10-21T12:20:51.262066+00:00'])
     closed_below: int | None = Field(
         None,
-        description='All shares submitted for a block height lower than this value are already submitted ore are stale',
+        description='All shares submitted for a block height lower than this value are already submitted or are stale',
         examples=[972480],
     )
 
@@ -350,6 +350,43 @@ class BestShareEvent(BaseModel):
     bestdiff: float = Field(..., examples=[2026986.923])
     previous_bestdiff: float | None = Field(..., examples=[2026986.923])
     pool_instance: str | None = Field(None, examples=['ckpool-A'])
+
+
+class PendingDeletion(BaseModel):
+    """
+    Compte dont la suppression attend encore la confirmation du service appelant.
+    """
+
+    user_id: str = Field(
+        ...,
+        description='Identifiant du compte auth (entier 64 bits transmis en texte).',
+        examples=['42'],
+    )
+    requested_at: AwareDatetime
+
+
+class PendingDeletions(BaseModel):
+    """
+    Réponse de GET /internal/deletions/pending (auth-service).
+    """
+
+    deletions: list[PendingDeletion]
+
+
+class Status(Enum):
+    done = 'done'
+    blocked = 'blocked'
+
+
+class DeletionAck(BaseModel):
+    """
+    Corps de POST /internal/deletions/{user_id}/ack (auth-service).
+    """
+
+    status: Status
+    reason: constr(max_length=500) | None = Field(
+        None, description='Obligatoire si status vaut blocked.'
+    )
 
 
 class Pool(BaseModel):

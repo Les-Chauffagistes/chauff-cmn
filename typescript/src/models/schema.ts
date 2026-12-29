@@ -314,7 +314,7 @@ export interface components {
              */
             watermark: string;
             /**
-             * @description All shares submitted for a block height lower than this value are already submitted ore are stale
+             * @description All shares submitted for a block height lower than this value are already submitted or are stale
              * @example 972480
              */
             closed_below?: number | null;
@@ -335,6 +335,27 @@ export interface components {
             previous_bestdiff: number | null;
             /** @example ckpool-A */
             pool_instance?: string;
+        };
+        /** @description Compte dont la suppression attend encore la confirmation du service appelant. */
+        PendingDeletion: {
+            /**
+             * @description Identifiant du compte auth (entier 64 bits transmis en texte).
+             * @example 42
+             */
+            user_id: string;
+            /** Format: date-time */
+            requested_at: string;
+        };
+        /** @description Réponse de GET /internal/deletions/pending (auth-service). */
+        PendingDeletions: {
+            deletions: components["schemas"]["PendingDeletion"][];
+        };
+        /** @description Corps de POST /internal/deletions/{user_id}/ack (auth-service). */
+        DeletionAck: {
+            /** @enum {string} */
+            status: "done" | "blocked";
+            /** @description Obligatoire si status vaut blocked. */
+            reason?: string;
         };
     };
     responses: never;

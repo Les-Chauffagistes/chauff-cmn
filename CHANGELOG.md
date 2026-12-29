@@ -9,6 +9,12 @@ deux a changé.
 
 ## [Unreleased]
 
+### Added
+- Suppression de compte : consommateur pull des suppressions publiées par auth-service,
+  `chauff_cmn.deletion.DeletionConsumer` (Python, extra `aiohttp`) et
+  `createDeletionConsumer` (`@chauffagistes/cmn/deletion`), plus les schémas
+  `PendingDeletion`, `PendingDeletions` et `DeletionAck`.
+
 ### Changed
 - TypeScript (`ui`) : `Navbar` adaptée au mobile et plus accessible (cibles tactiles d'au moins
   44 px, menu « Plus de liens », fermeture par Échap, `aria-current`). Les styles inline passent
